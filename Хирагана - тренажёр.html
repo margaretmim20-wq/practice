@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хирагана · закрепляем всё</title>
+<meta name="claude:search" content="Интерактивный тренажёр по хирагане для урока японского: таблица с пропусками, поиск похожих букв, сборка слов из плиток, мягкие слоги, маленькая цу и долгие гласные. Всё делается нажатиями, без печати, ответы открываются кнопкой. Спокойный бумажный стиль с красной печатью.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F2EDE3,#1B1916);--card:light-dark(#F7F3EC,#24211D);--line:light-dark(#E0D7C6,#3A352E);--head:light-dark(#EAE2D3,#2E2A24);
+--ink:light-dark(#2A2622,#EDE6DA);--mut:light-dark(#6E665C,#B3A99A);--pale:light-dark(#A39A8D,#7F766A);--red:light-dark(#B5452F,#E07A60);--on:light-dark(#fff,#1B1916);
+--ok:light-dark(#3E7A5A,#86C9A2);--okb:light-dark(#E3EFE6,#1E2E24);--no:light-dark(#A8323E,#EE8A8A);--nob:light-dark(#F6E1DE,#3A2220);
+--jp:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--disp:"Cormorant Garamond",Georgia,serif;--ui:Manrope,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ui);overflow-x:clip}
+.jp{font-family:var(--jp)}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:48px 16px 40px;border-bottom:1px solid var(--line)}
+.hin{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.moon{position:absolute;width:300px;height:300px;border-radius:50%;right:6%;top:20px;background:radial-gradient(circle at 42% 40%,light-dark(#EFE6D6,#3B342A),light-dark(#E2D5BE,#2C271F) 75%)}
+.big{position:absolute;right:9%;top:46px;font-family:var(--jp);font-size:190px;line-height:1;color:light-dark(#D9CDB6,#3F382F);pointer-events:none}
+.hanko{position:absolute;right:22px;bottom:22px;width:48px;height:48px;border-radius:4px;background:var(--red);color:var(--on);font:26px var(--jp);display:flex;align-items:center;justify-content:center;z-index:2}
+.eb{font-size:12px;letter-spacing:.2em;color:var(--red);font-weight:600}
+.hero h1{margin:18px 0 0;font-weight:400}
+.hero h1 b{display:block;font:400 clamp(40px,9vw,64px)/1.3 var(--jp)}
+.hero h1 span{display:block;font:500 clamp(26px,5.5vw,38px)/1.15 var(--disp)}
+.hero p{color:var(--mut);max-width:34em;margin:14px 0 0}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;max-width:40em}
+.map a{font-size:13px;color:var(--mut);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:4px 10px}
+.map a:hover{border-color:var(--red);color:var(--red)}
+</style>
+<header class="hero">
+  <div class="moon"></div><div class="big jp">あ</div><div class="hanko">字</div>
+  <div class="hin">
+    <div class="eb">Хирагана · повторение</div>
+    <h1><b>ひらがな</b><span>Закрепляем всю азбуку</span></h1>
+    <p>Тут ничего не нужно печатать. Читай вслух, нажимай на буквы и плитки, а ответ открывай кнопкой «Ответ» только после того, как подумала сама.</p>
+    <nav class="map" id="map"></nav>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:900px;margin:0 auto;padding:8px 16px 70px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;margin-top:22px;scroll-margin-top:12px}
+.eh{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--red);font:600 18px var(--disp);display:flex;align-items:center;justify-content:center}
+.eh h2{margin:1px 0 0;font:600 24px/1.2 var(--disp)}
+.eh h2 small{display:block;font:500 13px var(--jp);color:var(--red);letter-spacing:.08em}
+.ins{color:var(--mut);font-size:15px;margin:10px 0 16px}
+.ins b{color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--mut);min-height:36px}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.btn.red{background:var(--red);border-color:var(--red);color:var(--on)}
+.foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.ans{display:none;font-size:14px;color:var(--mut);border-left:2px solid var(--red);padding-left:10px;margin-top:8px}
+.ans.on{display:block}
+.ans .jp{color:var(--ink);font-size:17px}
+.note{background:var(--head);border-radius:4px;padding:12px 14px;font-size:14px;color:var(--mut);margin-bottom:16px}
+.note b{color:var(--ink)}
+.msg{font-size:14px;font-weight:600;min-height:22px;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+</style>
+<main class="wrap">
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:440px}
+.cell{aspect-ratio:1;border:1px solid var(--line);background:var(--bg);border-radius:4px;display:flex;align-items:center;justify-content:center;font:clamp(22px,6vw,30px) var(--jp)}
+.cell.gap{border-style:dashed;border-color:var(--red);color:var(--red);background:transparent}
+.cell.gap:not(.on){font-size:0}
+.cell.gap:not(.on)::after{content:"?";font:600 20px var(--disp);color:var(--pale)}
+.cell.void{visibility:hidden}
+.gt{font-size:13px;font-weight:600;color:var(--mut);margin:18px 0 8px}
+</style>
+<section class="ex" id="t1">
+  <div class="eh"><div class="num">1</div><h2><small>ごじゅうおん</small>Таблица с дырками</h2></div>
+  <p class="ins">В таблице спрятались буквы. Читай каждую строчку вслух по порядку и <b>называй, какая буква стоит в пустой клетке</b>. Потом нажми на клетку и проверь себя.</p>
+  <div class="gt">Основная азбука</div>
+  <div class="grid" id="g1"></div>
+  <div class="gt">С ゛ и ゜</div>
+  <div class="grid" id="g2"></div>
+  <div class="foot"><button class="btn red" data-all="t1">Все ответы</button><button class="btn" data-hide="t1">Спрятать</button></div>
+</section>
+
+<style>
+.rounds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.rd{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:6px 12px;font-size:14px;min-height:40px}
+.rd .jp{font-size:18px}
+.rd[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+.target{font-size:15px;margin-bottom:10px}
+.target .jp{font-size:30px;color:var(--red);vertical-align:middle;margin:0 4px}
+.field{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.k{aspect-ratio:1;border:1px solid var(--line);background:var(--bg);border-radius:4px;font:26px var(--jp);transition:.12s}
+.k.sel{background:var(--red);border-color:var(--red);color:var(--on)}
+.k.show{outline:3px solid var(--ok);outline-offset:-3px}
+</style>
+<section class="ex" id="t2">
+  <div class="eh"><div class="num">2</div><h2><small>そっくりさん</small>Охота на похожие буквы</h2></div>
+  <p class="ins">Некоторые буквы очень похожи друг на друга. Выбери раунд, посмотри, какую букву нужно искать, и <b>нажми на все такие буквы в поле</b>. Нажала по ошибке - нажми ещё раз, и выделение снимется. Потом нажми «Проверить»: он скажет, всё ли найдено, но не покажет где.</p>
+  <div class="rounds" id="rounds"></div>
+  <div class="target" id="target"></div>
+  <div class="field" id="field"></div>
+  <div class="msg" id="huntMsg"></div>
+  <div class="foot"><button class="btn red" id="huntCheck">Проверить</button><button class="btn" id="huntAns">Ответ</button><button class="btn" id="huntNew">Перемешать</button></div>
+</section>
+
+<style>
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.w{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:10px 12px;text-align:left;min-height:64px}
+.w .jp{display:block;font-size:24px;line-height:1.4}
+.w .r{display:none;font-size:13px;color:var(--mut);line-height:1.4}
+.w.on{border-color:var(--red)}
+.w.on .r{display:block}
+.w .r b{color:var(--red);font-weight:600}
+</style>
+<section class="ex" id="t3">
+  <div class="eh"><div class="num">3</div><h2><small>てんてん と まる</small>Читаем с ゛ и ゜</h2></div>
+  <p class="ins">Прочитай каждое слово вслух. Потом нажми на карточку: откроется, как оно читается и что значит. Слова знать не обязательно, главное - прочитать.</p>
+  <div class="words" id="w3"></div>
+  <div class="foot"><button class="btn red" data-all="t3">Все ответы</button><button class="btn" data-hide="t3">Спрятать</button></div>
+</section>
+
+<style>
+.tl{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px}
+.tl:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.say{font-size:15px}
+.say b{font-size:20px;color:var(--red);font-weight:600;letter-spacing:.02em}
+.say span{color:var(--mut);font-size:13px}
+.slot{min-height:56px;border:1px dashed var(--pale);border-radius:4px;margin:8px 0;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.slot:empty::before{content:"нажимай на плитки ниже";color:var(--pale);font-size:13px;padding-left:6px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.t{width:46px;height:46px;border:1px solid var(--line);background:var(--bg);border-radius:4px;font:24px var(--jp);padding:0}
+.t.used{visibility:hidden}
+.slot .t{background:var(--card);border-color:var(--ink)}
+.t.small{font-size:16px;padding-top:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.row .msg{margin:0}
+</style>
+<section class="ex" id="t4">
+  <div class="eh"><div class="num">4</div><h2><small>ことば を つくろう</small>Собери слово из плиток</h2></div>
+  <p class="ins">Прочитай, как звучит слово, и <b>собери его из плиток по порядку</b>. Среди плиток есть лишние и очень похожие буквы, будь внимательна. Ошиблась - нажми на плитку в слове, и она вернётся назад.</p>
+  <div id="b4"></div>
+</section>
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.pr{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:10px 12px}
+.pw{display:flex;gap:10px;align-items:baseline;font:26px/1.4 var(--jp)}
+.pw i{font:500 15px var(--ui);color:var(--pale);font-style:normal}
+.pr .ans{margin-top:6px}
+.sub{font:600 13px var(--ui);color:var(--ink);margin:18px 0 8px}
+.sub:first-of-type{margin-top:0}
+.sub .jp{color:var(--red);font-size:16px}
+</style>
+<section class="ex" id="t5">
+  <div class="eh"><div class="num">5</div><h2><small>にている ことば</small>Слова-двойняшки</h2></div>
+  <p class="ins">В каждой паре слова отличаются совсем чуть-чуть, но значат разное. <b>Прочитай оба слова вслух</b> так, чтобы было слышно разницу. Потом открой ответ под парой.</p>
+  <div class="note"><b>Вспомни правила.</b> Маленькие ゃ ゅ ょ сливаются с буквой перед ними в один слог: きゃ = кя. Маленькая っ - это пауза-удвоение следующего звука: きって = киттэ. Долгий звук тянется в два раза дольше: おばあさん = оба:сан.</div>
+  <div id="p5"></div>
+  <div class="foot"><button class="btn red" data-all="t5">Все ответы</button><button class="btn" data-hide="t5">Спрятать</button></div>
+</section>
+
+
+<style>
+.pool{display:flex;flex-wrap:wrap;gap:6px;min-height:50px;padding:8px;border:1px dashed var(--pale);border-radius:4px}
+.wc{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:4px 12px;font:20px/1.5 var(--jp);min-height:44px}
+.wc.sel{background:var(--red);border-color:var(--red);color:var(--on)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.bin{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:10px;text-align:left;min-height:130px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.bin h3{margin:0;font:600 15px var(--ui)}
+.bin h3 .jp{color:var(--red);font-size:18px}
+.bin .in{display:flex;flex-wrap:wrap;gap:4px}
+.bin{cursor:pointer}
+.bin:hover{border-color:var(--red)}
+</style>
+<section class="ex" id="t7">
+  <div class="eh"><div class="num">6</div><h2><small>なかま わけ</small>Разложи по корзинкам</h2></div>
+  <p class="ins">Прочитай каждое слово про себя и реши, какое правило в нём есть. <b>Нажми на слово, потом на корзинку</b>, куда его положить. В каждом слове только одно из трёх правил. Передумала - нажми на слово в корзинке, оно вернётся наверх.</p>
+  <div class="pool" id="pool"></div>
+  <div class="bins" id="bins"></div>
+  <div class="msg" id="sortMsg"></div>
+  <div class="foot"><button class="btn red" id="sortCheck">Проверить</button><button class="btn" id="sortAns">Ответ</button><button class="btn" id="sortReset">Заново</button></div>
+</section>
+
+<section class="ex" id="t8">
+  <div class="eh"><div class="num">7</div><h2><small>むずかしい ことば</small>Собери слово с правилами</h2></div>
+  <p class="ins">То же, что в задании 4, только сложнее: теперь в словах есть мягкие слоги, маленькая っ и долгие звуки. Среди плиток есть <b>большие и маленькие</b> や・ゆ・よ・つ - выбирай правильные. Знак «:» в подсказке значит, что звук долгий.</p>
+  <div id="b8"></div>
+</section>
+
+<section class="ex" id="t9">
+  <div class="eh"><div class="num">8</div><h2><small>よんでみよう</small>Финал: читаем всё</h2></div>
+  <p class="ins">Самые трудные слова, тут все правила сразу. <b>Прочитай каждое слово вслух</b> без ошибок, потом открой карточку и проверь. Если ошиблась, прочитай ещё раз.</p>
+  <div class="words" id="w9"></div>
+  <div class="foot"><button class="btn red" data-all="t9">Все ответы</button><button class="btn" data-hide="t9">Спрятать</button></div>
+</section>
+
+<style>
+.anc{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.ac{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:10px 6px;text-align:center}
+.ac span{display:block}
+.ac .kj{font:34px/1.3 var(--jp)}
+.ac .arr{font-size:13px;color:var(--pale)}
+.ac .hg{font:34px/1.3 var(--jp);color:var(--red);visibility:hidden}
+.ac.on .hg{visibility:visible}
+.ac:not(.on) .arr::after{content:" ?"}
+</style>
+<section class="ex" id="t10">
+  <div class="eh"><div class="num">✦</div><h2><small>ひらがな の ふるさと</small>Бонус: откуда взялись буквы</h2></div>
+  <div class="note">Хирагана выросла из иероглифов. Сначала японцы записывали звуки целыми иероглифами, потом стали писать их быстро, скорописью, и иероглифы постепенно превратились в простые плавные буквы. Примерно в X-XI веках хираганой много писали придворные дамы, поэтому её называли <span class="jp">女手</span> (<i>онна-дэ</i>, «женская рука»). Знаменитая «Повесть о Гэндзи» Мурасаки Сикибу написана в основном хираганой.</div>
+  <p class="ins">Посмотри на иероглиф и <b>подумай, какая буква хираганы из него получилась</b>. Скажи вслух, потом нажми на карточку.</p>
+  <div class="anc" id="a10"></div>
+  <div class="foot"><button class="btn red" data-all="t10">Все ответы</button><button class="btn" data-hide="t10">Спрятать</button></div>
+</section>
+
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* карта */
+$('#map').innerHTML=[['t1','Таблица'],['t2','Похожие буквы'],['t3','゛ и ゜'],['t4','Собери слово'],['t5','Двойняшки'],['t7','Корзинки'],['t8','Сложные слова'],['t9','Финал'],['t10','Бонус']].map(([i,n],k)=>`<a href="#${i}">${k<8?k+1+'. ':''}${n}</a>`).join('');
+
+/* 1. таблица */
+const T1=['あいうえお','かきくけこ','さしすせそ','たちつてと','なにぬねの','はひふへほ','まみむめも','や ゆ よ','らりるれろ','わ   を','ん    '];
+const G1=new Set('きすちねへほみゆるむけそふれ'.split(''));
+const T2=['がぎぐげご','ざじずぜぞ','だ  でど','ばびぶべぼ','ぱぴぷぺぽ'];
+const G2=new Set('ぎずでばぷぞぺ'.split(''));
+const grid=(rows,gaps)=>rows.map(r=>[...r.padEnd(5,' ')].map(c=>c===' '?'<div class="cell void"></div>':gaps.has(c)?`<button class="cell gap jp" data-r>${c}</button>`:`<div class="cell jp">${c}</div>`).join('')).join('');
+$('#g1').innerHTML=grid(T1,G1); $('#g2').innerHTML=grid(T2,G2);
+
+/* 3. дакутэн */
+const W3=[['かぎ','каги','ключ'],['ぶた','бута','свинья'],['でんわ','дэнва','телефон'],['ごはん','гохан','рис, еда'],['てぶくろ','тэбукуро','перчатки'],['ざぶとん','дзабутон','подушка для сидения'],['どんぐり','донгури','жёлудь'],['ばら','бара','роза'],['げた','гэта','сандалии гэта'],['ぴかぴか','пикапика','блестящий'],['ぽかぽか','покапока','тёпленько'],['ひざ','хидза','колено'],['なだれ','надарэ','лавина'],['たまご','тамаго','яйцо'],['にわとり','ниватори','курица']];
+/* 9. финал */
+const W9=[['しゅくだい','сюкудай','домашнее задание'],['でんしゃ','дэнся','электричка'],['いっしょ','иссё','вместе'],['ちきゅう','тикю:','Земля (планета)'],['りょこう','рёко:','путешествие'],['きょうしつ','кё:сицу','класс (кабинет)'],['おねえさん','онэ:сан','старшая сестра'],['きょうだい','кё:дай','братья и сёстры'],['にんぎょう','нингё:','кукла'],['けっこん','кэккон','свадьба'],['じゃんけん','дзянкэн','камень-ножницы-бумага'],['ひゃくえん','хякуэн','сто иен'],['しょうがっこう','сё:гакко:','начальная школа'],['ほっかいどう','Хоккайдо:','остров Хоккайдо'],['きゅうきゅうしゃ','кю:кю:ся','скорая помощь'],['ちゅうしゃじょう','тю:сядзё:','парковка']];
+const words=(el,arr)=>$(el).innerHTML=arr.map(([j,r,m])=>`<button class="w" data-r><span class="jp">${j}</span><span class="r"><b>${r}</b> - ${m}</span></button>`).join('');
+words('#w3',W3); words('#w9',W9);
+
+/* 10. бонус */
+const A10=[['安','あ'],['以','い'],['加','か'],['太','た'],['奈','な'],['波','は'],['末','ま'],['女','め'],['毛','も'],['由','ゆ'],['留','る'],['和','わ']];
+$('#a10').innerHTML=A10.map(([k,h])=>`<button class="ac" data-r><span class="kj">${k}</span><span class="arr">↓</span><span class="hg">${h}</span></button>`).join('');
+
+/* 5. пары */
+const P5=[
+ ['ゃ・ゅ・ょ - мягкие слоги',[['びよういん','биё:ин','парикмахерская'],['びょういん','бё:ин','больница']],[['じゆう','дзию:','свобода'],['じゅう','дзю:','десять']],[['ひやく','хияку','рывок, скачок'],['ひゃく','хяку','сто']]],
+ ['っ - маленькая цу',[['きて','китэ','приходи'],['きって','киттэ','марка']],[['おと','ото','звук'],['おっと','отто','муж']],[['さか','сака','склон, горка'],['さっか','сакка','писатель']],[['ねこ','нэко','кошка'],['ねっこ','нэкко','корень']]],
+ ['ー - долгие звуки',[['おばさん','обасан','тётя'],['おばあさん','оба:сан','бабушка']],[['おじさん','одзисан','дядя'],['おじいさん','одзи:сан','дедушка']],[['ゆき','юки','снег'],['ゆうき','ю:ки','смелость']],[['とり','тори','птица'],['とおり','то:ри','улица']],[['え','э','картина'],['ええ','э:','да']]]
+];
+$('#p5').innerHTML=P5.map(([t,...ps])=>`<div class="sub">${t.replace(/^(\S+)/,'<span class="jp">$1</span>')}</div><div class="pairs">${ps.map(([a,b])=>`<div class="pr"><div class="pw"><span>${a[0]}</span><i>и</i><span>${b[0]}</span></div><button class="btn" data-tog>Ответ</button><div class="ans"><span class="jp">${a[0]}</span> <b>${a[1]}</b> - ${a[2]}<br><span class="jp">${b[0]}</span> <b>${b[1]}</b> - ${b[2]}</div></div>`).join('')}</div>`).join('');
+
+/* общие кнопки ответа */
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-r]'); if(r){r.classList.toggle('on');return}
+  const tg=e.target.closest('[data-tog]'); if(tg){tg.nextElementSibling.classList.toggle('on');return}
+  const a=e.target.closest('[data-all]'); if(a){const s=$('#'+a.dataset.all);$$('[data-r]',s).forEach(x=>x.classList.add('on'));$$('.ans',s).forEach(x=>x.classList.add('on'));return}
+  const h=e.target.closest('[data-hide]'); if(h){const s=$('#'+h.dataset.hide);$$('[data-r]',s).forEach(x=>x.classList.remove('on'));$$('.ans',s).forEach(x=>x.classList.remove('on'))}
+});
+
+/* 2. охота */
+const R2=[['な','на','なたに'],['た','та','たなに'],['に','ни','になた'],['ぬ','ну','めぬ'],['ね','нэ','ねれわ'],['さ','са','さちき'],['ほ','хо','ほはま'],['る','ру','るろ'],['り','ри','りいこ'],['う','у','うつら'],['あ','а','あおめ']];
+let cur=0;
+$('#rounds').innerHTML=R2.map(([k],i)=>`<button class="rd" data-i="${i}" aria-pressed="${i===0}">Раунд ${i+1}</button>`).join('');
+function hunt(){
+  const [t,rd,set]=R2[cur], others=set.replace(t,'').split('');
+  const n=6+Math.floor(Math.random()*3), cells=Array(n).fill(t);
+  while(cells.length<30) cells.push(others[cells.length%others.length]);
+  $('#target').innerHTML=`Ищи букву <span class="jp">${t}</span> (${rd}). Все остальные - ловушки.`;
+  $('#field').innerHTML=shuf(cells).map(c=>`<button class="k" data-c="${c}">${c}</button>`).join('');
+  $('#huntMsg').textContent=''; $('#huntMsg').className='msg';
+}
+$('#rounds').onclick=e=>{const b=e.target.closest('.rd');if(!b)return;cur=+b.dataset.i;$$('.rd').forEach(x=>x.setAttribute('aria-pressed',x===b));hunt()};
+$('#field').onclick=e=>{const b=e.target.closest('.k');if(b)b.classList.toggle('sel')};
+$('#huntCheck').onclick=()=>{
+  const t=R2[cur][0], ks=$$('#field .k'), miss=ks.some(k=>k.dataset.c===t&&!k.classList.contains('sel')), extra=ks.some(k=>k.dataset.c!==t&&k.classList.contains('sel'));
+  const m=$('#huntMsg');
+  if(!miss&&!extra){m.textContent='Всё верно! Переходи к следующему раунду.';m.className='msg ok'}
+  else{m.textContent=extra&&miss?'Есть лишние, и нашлись не все. Посмотри ещё раз.':extra?'Есть лишние буквы. Посмотри внимательнее.':'Нашлись ещё не все. Поищи ещё.';m.className='msg no'}
+};
+$('#huntAns').onclick=()=>$$('#field .k').forEach(k=>k.classList.toggle('show',k.dataset.c===R2[cur][0]));
+$('#huntNew').onclick=hunt;
+hunt();
+
+/* 4 и 8. плитки */
+const small=new Set('ゃゅょっ'.split(''));
+const B4=[['сакана','рыба','さかな','ちきたに'],['мэганэ','очки','めがね','ぬかれわ'],['нэдзуми','мышь','ねずみ','れすわ'],['тидзу','карта','ちず','さすつ'],['ханаби','салют','はなび','ほひたに'],['нуигуруми','мягкая игрушка','ぬいぐるみ','めりくろ'],['тануки','енотовидная собака','たぬき','なにめさ'],['нинтай','терпение','にんたい','なたけ'],['катана','меч','かたな','にたき'],['васаби','васаби','わさび','ねちぴ'],['хотару','светлячок','ほたる','はろなに']];
+const B8=[['сясин','фотография','しゃしん','やちゅ'],['киппу','билет','きっぷ','つぶふ'],['гю:ню:','молоко','ぎゅうにゅう','ゆよき'],['тётто','немножко','ちょっと','よつさ'],['то:кё:','Токио','とうきょう','こよゃ'],['дзитэнся','велосипед','じてんしゃ','やちゅ'],['сэккэн','мыло','せっけん','つさげ'],['оба:сан','бабушка','おばあさん','おうぱ']];
+function build(el,data){
+  $(el).innerHTML=data.map(([r,m,w,d],i)=>{
+    const tiles=shuf([...w,...d]).map((c,k)=>`<button class="t${small.has(c)?' small':''}" data-c="${c}" data-k="${k}">${c}</button>`).join('');
+    return `<div class="tl" data-w="${w}"><div class="say">${i+1}. Собери: <b>${r}</b> <span>(${m})</span></div><div class="slot"></div><div class="tiles">${tiles}</div><div class="row"><button class="btn red" data-ck>Проверить</button><button class="btn" data-cl>Стереть</button><button class="btn" data-sh>Ответ</button><div class="msg"></div></div><div class="ans">Ответ: <span class="jp">${w}</span></div></div>`}).join('');
+  $(el).onclick=e=>{
+    const tl=e.target.closest('.tl'); if(!tl)return;
+    const slot=$('.slot',tl), msg=$('.msg',tl), t=e.target.closest('.t');
+    if(t&&!t.closest('.slot')){t.classList.add('used');const c=t.cloneNode(true);c.classList.remove('used');slot.append(c);msg.textContent=''}
+    else if(t){$(`.tiles .t[data-k="${t.dataset.k}"]`,tl).classList.remove('used');t.remove();msg.textContent=''}
+    else if(e.target.closest('[data-cl]')){slot.innerHTML='';$$('.tiles .t',tl).forEach(x=>x.classList.remove('used'));msg.textContent=''}
+    else if(e.target.closest('[data-sh]'))$('.ans',tl).classList.toggle('on');
+    else if(e.target.closest('[data-ck]')){const got=$$('.t',slot).map(x=>x.dataset.c).join('');
+      if(!got){msg.textContent='Сначала собери слово.';msg.className='msg no'}
+      else if(got===tl.dataset.w){msg.textContent='Верно!';msg.className='msg ok'}
+      else{msg.textContent='Пока не так. Прочитай, что получилось, и найди ошибку.';msg.className='msg no'}}
+  };
+}
+build('#b4',B4); build('#b8',B8);
+
+
+/* 7. корзинки */
+const BINS=[['ゃ ゅ ょ','мягкий слог'],['っ','маленькая цу'],['ー','долгий звук']];
+const S7=[['しゃしん',0],['じしょ',0],['ちゃわん',0],['きんぎょ',0],['きっぷ',1],['ざっし',1],['いっぱい',1],['ねっこ',1],['おばあさん',2],['ふうせん',2],['ゆうびん',2],['くうき',2]];
+let pick=null;
+function sortInit(){
+  pick=null;
+  $('#pool').innerHTML=shuf(S7).map(([w,b])=>`<button class="wc" data-b="${b}">${w}</button>`).join('');
+  $('#bins').innerHTML=BINS.map(([j,n],i)=>`<div class="bin" role="button" tabindex="0" data-i="${i}"><h3><span class="jp">${j}</span> ${n}</h3><div class="in"></div></div>`).join('');
+  $('#sortMsg').textContent='';
+}
+$('#pool').onclick=e=>{const w=e.target.closest('.wc');if(!w)return;pick=pick===w?null:w;$$('.wc').forEach(x=>x.classList.toggle('sel',x===pick))};
+$('#bins').onclick=e=>{
+  const w=e.target.closest('.wc');
+  if(w){e.stopPropagation();w.classList.remove('sel');$('#pool').append(w);$('#sortMsg').textContent='';return}
+  const b=e.target.closest('.bin');if(!b||!pick)return;
+  pick.classList.remove('sel');$('.in',b).append(pick);pick=null;$('#sortMsg').textContent='';
+};
+$('#sortCheck').onclick=()=>{const m=$('#sortMsg');
+  if($$('#pool .wc').length){m.textContent='Сначала разложи все слова.';m.className='msg no';return}
+  const bad=$$('.bin').some(b=>$$('.wc',b).some(w=>w.dataset.b!==b.dataset.i));
+  m.textContent=bad?'Где-то есть ошибка. Перечитай слова в каждой корзинке.':'Всё разложено верно!';m.className='msg '+(bad?'no':'ok')};
+$('#sortAns').onclick=()=>{$$('.wc').forEach(w=>{w.classList.remove('sel');$(`.bin[data-i="${w.dataset.b}"] .in`).append(w)});pick=null;$('#sortMsg').textContent=''};
+$('#sortReset').onclick=sortInit;
+sortInit();
+}
+</script>
+</body>
+</html>
