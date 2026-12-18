@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Катакана · тренажёр</title>
+<meta name="claude:search" content="Домашний тренажёр японской катаканы. Ученик учит знаки по рядам, повторяет карточками в обе стороны, читает на скорость, ищет слова в сетке, расшифровывает заимствованные слова и сам записывает слова катаканой. Бежевый бумажный фон, японский шрифт с засечками, красная печать с иероглифом и ветка в шапке.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F2EDE3;--card:#F7F3EC;--soft:#F2EDE3;--line:#E0D7C6;--head:#EAE2D3;--pink:#B5452F;--ghost:#E0D7C6;--ink:#2A2622;--mut:#6E665C;--pale:#A39A8D;--onRed:#FFFFFF;--moon1:#EFE6D6;--moon2:#E2D5BE;--branch:#7A7268;--ok:#3E7A5A;--ok-bg:#E3EFE6;--no:#A8323E;--no-bg:#F6E1DE;--r:6px;
+--jp:"Noto Serif JP","Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--disp:"Cormorant Garamond",Georgia,serif;--ui:Manrope,system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1B1916;--card:#24211D;--soft:#1F1C19;--line:#3A352E;--head:#2E2A24;--pink:#E07A60;--ghost:#3A352E;--ink:#EDE6DA;--mut:#B3A99A;--pale:#7F766A;--onRed:#1B1916;--moon1:#3B342A;--moon2:#2C271F;--branch:#8C8377;--ok:#86C9A2;--ok-bg:#1E2E24;--no:#EE8A8A;--no-bg:#3A2220}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1B1916;--card:#24211D;--soft:#1F1C19;--line:#3A352E;--head:#2E2A24;--pink:#E07A60;--ghost:#3A352E;--ink:#EDE6DA;--mut:#B3A99A;--pale:#7F766A;--onRed:#1B1916;--moon1:#3B342A;--moon2:#2C271F;--branch:#8C8377;--ok:#86C9A2;--ok-bg:#1E2E24;--no:#EE8A8A;--no-bg:#3A2220}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.6;overflow-x:clip}
+.jp{font-family:var(--jp)}button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}
+.brand{font-family:var(--disp);font-size:22px;font-weight:500;line-height:1.1;margin-right:auto}
+.brand span{display:block;font-family:var(--ui);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--pink);font-weight:500}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:4px;padding:5px 12px;min-height:34px;transition:.15s}
+.tab:hover{border-color:var(--pink);color:var(--pink)}
+.tab[aria-selected="true"]{background:var(--pink);border-color:var(--pink);color:var(--onRed)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+.hero{position:relative;overflow:hidden;padding:54px 16px 44px;margin:0 -16px}
+.hero .moon{position:absolute;width:280px;height:280px;border-radius:50%;right:4%;top:28px;background:radial-gradient(circle at 42% 40%,var(--moon1),var(--moon2) 75%);pointer-events:none}
+.hero .branch{position:absolute;right:-10px;bottom:-70px;width:min(440px,62vw);height:auto;pointer-events:none;color:var(--branch)}
+.hero .branch .b{fill:var(--pink)}
+.hanko{position:absolute;right:20px;bottom:22px;width:44px;height:44px;border-radius:4px;background:var(--pink);color:var(--onRed);font-family:var(--jp);font-size:23px;display:flex;align-items:center;justify-content:center}
+.hero-in{position:relative;z-index:1}
+.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--pink);font-weight:500}
+.hero h1{font-weight:400;margin:22px 0 0;line-height:1.15}
+.hero h1 b{display:block;font-family:var(--jp);font-weight:400;font-size:clamp(40px,9vw,64px);line-height:1.4}
+.hero h1 span{display:block;font-family:var(--disp);font-weight:500;font-size:clamp(26px,5.5vw,38px);max-width:15em}
+.hero p{color:var(--mut);margin:14px 0 0;max-width:36em}
+</style>
+<header class="top"><div class="top-in">
+  <div class="brand">Катакана<span>японский · тренажёр</span></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+
+<div class="wrap">
+<section class="hero">
+  <div class="moon" aria-hidden="true"></div>
+  <svg class="branch" viewBox="0 0 520 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 258 C150 190 300 110 518 34"/><path d="M290 132 C305 108 330 98 355 100"/><path d="M175 196 C205 180 240 178 270 186"/><path d="M392 88 C430 76 465 82 490 100"/></g><circle class="b" cx="228" cy="164" r="6"/><circle class="b" cx="300" cy="126" r="7.5"/><circle class="b" cx="330" cy="114" r="6"/><circle class="b" cx="356" cy="99" r="4.5"/><circle class="b" cx="418" cy="78" r="7.5"/><circle class="b" cx="455" cy="66" r="5"/><circle class="b" cx="500" cy="47" r="5"/></svg>
+  <div class="hanko" aria-hidden="true">片</div>
+  <div class="hero-in">
+    <div class="eyebrow">Японский язык · катакана</div>
+    <h1><b>カタカナ</b><span>Тренажёр катаканы</span></h1>
+    <p>Занимайся каждый день по 10-15 минут. Сначала выбери ряды: новые и те, что уже знаешь. Потом иди по вкладкам слева направо. Ответ везде открывается кнопкой - но только после того, как ты сама ответила вслух или на листочке.</p>
+  </div>
+</section>
+
+<style>
+.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-bottom:14px}
+.ex-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:4px}
+.num{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);color:var(--pink);font-family:var(--jp);font-size:15px;display:flex;align-items:center;justify-content:center}
+.ex-head h3{margin:2px 0 0;font-family:var(--disp);font-size:22px;font-weight:600;line-height:1.2}
+.ex-head h3 .tag{display:block;font-family:var(--ui);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--pink);font-weight:500;margin-bottom:3px}
+.instr{color:var(--mut);font-size:14px;margin:8px 0 12px}
+.rows{display:flex;gap:6px;flex-wrap:wrap}
+.rw{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-family:var(--jp);font-size:22px;transition:.14s}
+.rw:hover{border-color:var(--pink)}
+.rw[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:var(--onRed)}
+.minibtn{font-size:12px;font-weight:500;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:3px 10px;min-height:30px;transition:.14s}
+.minibtn:hover{border-color:var(--pink);color:var(--pink)}
+.minibtn[aria-pressed="true"]{background:var(--head);border-color:var(--pink);color:var(--pink)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:13px;color:var(--mut)}
+</style>
+<div class="ex" style="margin-top:4px">
+  <div class="ex-head"><div class="num">行</div><h3><span class="tag">настройка</span>Какие ряды тренируем</h3></div>
+  <p class="instr">Нажми на ряды, которые ты уже повторила. Все задания ниже берут знаки и слова только из них.</p>
+  <div class="rows" id="rows"></div>
+  <div class="opts">Звуки пишем:
+    <button class="minibtn" id="scrK">кириллицей</button><button class="minibtn" id="scrR">латиницей</button>
+  </div>
+</div>
+
+<style>
+section.pg{display:none}section.pg.on{display:block}
+h2.sec{font-family:var(--disp);font-weight:500;font-size:clamp(28px,6vw,38px);line-height:1.1;margin:36px 0 0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2.sec em{font:500 14px/1 var(--jp);letter-spacing:.1em;color:var(--pink);font-style:normal}
+.rule{width:44px;height:1.5px;background:var(--pink);margin:14px 0 20px}
+.btn{min-height:44px;padding:6px 18px;border-radius:4px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;transition:.14s}
+.btn:hover:not(:disabled){border-color:var(--pink);color:var(--pink)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:var(--onRed)}
+.btn.main:hover{opacity:.9;color:var(--onRed)}
+.btn:disabled{opacity:.4;cursor:default}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ctr{justify-content:center}
+.say{display:inline-flex;align-items:center;gap:6px}.say svg{width:16px;height:16px}
+.big{font:400 140px/1.1 var(--jp);text-align:center}
+.snd{font:600 34px/1.1 var(--disp);color:var(--pink);text-align:center}
+.cnt{text-align:center;color:var(--pale);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.empty{padding:26px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:var(--r)}
+.ansbox{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:4px;padding:10px 14px}
+.ansbox .lab{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--ok);font-weight:500}
+.hint{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:4px;padding:9px 14px;font-size:14px}
+.sample{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:4px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--mut)}
+.sample p{margin:2px 0}.sample .jp{font-size:17px;color:var(--ink)}
+</style>
+
+<!-- 1 learn -->
+<style>
+.strip{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.strip button{width:46px;height:46px;border:1px solid var(--line);border-radius:4px;background:var(--card);font:400 24px/1 var(--jp)}
+.strip button.cur{border-color:var(--pink);color:var(--pink);background:var(--head)}
+</style>
+<section class="pg on" id="s-learn">
+  <h2 class="sec">Учим <em>おぼえる</em></h2><div class="rule"></div>
+  <div class="ex"><div class="ex-head"><div class="num">一</div><h3><span class="tag">знакомство</span>Посмотри, послушай, запомни</h3></div>
+  <p class="instr">Нажимай на знаки по очереди. Прочитай подсказку и вспомни, как ты писала этот знак в прописи. Скажи звук вслух.</p>
+  <div class="strip" id="lStrip"></div><div id="lBody"></div></div>
+</section>
+
+<!-- 2 cards -->
+<section class="pg" id="s-cards">
+  <h2 class="sec">Карточки <em>カード</em></h2><div class="rule"></div>
+  <div class="ex"><div class="ex-head"><div class="num">二</div><h3><span class="tag">повторение</span>Знак и звук</h3></div>
+  <p class="instr" id="cLead"></p>
+  <div class="opts" style="margin:0 0 12px"><button class="minibtn" id="dirA">знак → звук</button><button class="minibtn" id="dirB">звук → знак</button></div>
+  <div id="cBody"></div></div>
+</section>
+
+<!-- 3 speed -->
+<style>
+.run{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.run div{background:var(--bg);border:1px solid var(--line);border-radius:4px;text-align:center;padding:8px 2px}
+.run b{display:block;font:400 40px/1.2 var(--jp)}
+.run i{display:block;font-style:normal;color:var(--pink);font-weight:600;min-height:1.5em}
+.clock{font:600 56px/1 var(--disp);text-align:center;font-variant-numeric:tabular-nums}
+.best{text-align:center;color:var(--mut);font-size:13px}
+</style>
+<section class="pg" id="s-speed">
+  <h2 class="sec">На скорость <em>はやよみ</em></h2><div class="rule"></div>
+  <div class="ex"><div class="ex-head"><div class="num">三</div><h3><span class="tag">чтение вслух</span>Обгони саму себя</h3></div>
+  <p class="instr">Нажми «Старт» - появятся 15 знаков. Прочитай их вслух как можно быстрее, слева направо, и нажми «Стоп». Потом откроются звуки - проверь, где ошиблась. Каждый раз старайся побить свой рекорд.</p>
+  <div id="sBody"></div></div>
+</section>
+
+<!-- 4 word search -->
+<style>
+.wsw{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:680px){.wsw{grid-template-columns:minmax(0,1fr)}}
+.ws{display:grid;gap:4px;max-width:420px;touch-action:manipulation}
+.ws button{aspect-ratio:1;border:1px solid var(--line);border-radius:4px;background:var(--bg);font:400 clamp(16px,4.6vw,24px)/1 var(--jp);padding:0}
+.ws button.a{background:var(--head);border-color:var(--pink);color:var(--pink)}
+.ws button.f{background:var(--pink);border-color:var(--pink);color:var(--onRed)}
+.ws button.sh{border:2px solid var(--ok);color:var(--ok)}
+.wl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.wl li{display:flex;justify-content:space-between;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.wl li.f{border-color:var(--pink);color:var(--mut);text-decoration:line-through}
+.wl li .jp{color:var(--pink);text-decoration:none}
+</style>
+<section class="pg" id="s-search">
+  <h2 class="sec">Найди слова <em>ことばさがし</em></h2><div class="rule"></div>
+  <div class="ex"><div class="ex-head"><div class="num">四</div><h3><span class="tag">поиск</span>Найди слово по звуку</h3></div>
+  <p class="instr">Справа список слов: как они звучат и что значат. Найди каждое слово в сетке - оно записано катаканой. Слова идут слева направо или сверху вниз. Нажми на первую букву слова, потом на последнюю - если слово верное, оно закрасится.</p>
+  <div id="fBody"></div></div>
+</section>
+
+<!-- 5 detective -->
+<style>
+.word{font:400 clamp(48px,12vw,84px)/1.25 var(--jp);text-align:center;letter-spacing:.04em;overflow-wrap:anywhere}
+.cat{display:block;width:max-content;margin:0 auto 6px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--pink);border:1px solid var(--line);border-radius:12px;padding:2px 12px}
+.rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 16px}
+</style>
+<section class="pg" id="s-detect">
+  <h2 class="sec">Читаем слова <em>よんでみよう</em></h2><div class="rule"></div>
+  <div class="ex"><div class="ex-head"><div class="num">五</div><h3><span class="tag">чтение</span>Прочитай слово</h3></div>
+  <p class="instr">Прочитай слово вслух: сначала по слогам, потом целиком. Не торопись и следи за правилами в рамке. Потом открой ответ - там будет, как слово читается и что оно значит. Проверь себя по каждому слогу.</p>
+  <div class="sample rl" id="rules1"></div>
+  <div id="dBody"></div></div>
+</section>
+
+<!-- cafe -->
+<style>
+.menu{max-width:520px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.menu h4{margin:0 0 10px;text-align:center;font:400 30px/1.3 var(--jp)}
+.mi{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.mi .jp{font-size:24px}.mi .dots{flex:1;border-bottom:1px dotted var(--pale)}.mi .pr{font-variant-numeric:tabular-nums}
+.mi .rv{flex-basis:100%;font-size:14px;color:var(--mut)}.mi{flex-wrap:wrap}
+</style>
+<section class="pg" id="s-cafe">
+  <h2 class="sec">В кафе <em>メニュー</em></h2><div class="rule"></div>
+  <div class="ex"><div class="ex-head"><div class="num">六</div><h3><span class="tag">чтение в жизни</span>Прочитай меню</h3></div>
+  <p class="instr">Ты в японском кафе, и меню написано катаканой. Прочитай вслух каждую строчку. Потом нажми на неё и проверь себя. Цены - в иенах (円).</p>
+  <div id="mBody"></div></div>
+</section>
+
+<!-- shop -->
+<style>
+.note{max-width:460px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;background-image:repeating-linear-gradient(transparent 0 37px,var(--line) 37px 38px)}
+.note ol{margin:0;padding-left:24px;line-height:38px}
+.note li b{color:var(--pink)}.note li span{color:var(--mut);font-size:13px}
+.note .jp{font-size:24px}
+</style>
+<section class="pg" id="s-shop">
+  <h2 class="sec">Список покупок <em>かいもの</em></h2><div class="rule"></div>
+  <div class="ex"><div class="ex-head"><div class="num">八</div><h3><span class="tag">записка</span>Напиши список для магазина</h3></div>
+  <p class="instr">Мама попросила купить в японском магазине вот это. Перепиши весь список катаканой на листочек, столбиком, как настоящую записку. Когда допишешь всё, открой ответ и проверь каждое слово.</p>
+  <div id="bBody"></div></div>
+</section>
+
+<!-- 6 reverse -->
+<section class="pg" id="s-write">
+  <h2 class="sec">Пишем сами <em>かいてみよう</em></h2><div class="rule"></div>
+  <div class="ex"><div class="ex-head"><div class="num">七</div><h3><span class="tag">письмо</span>Запиши слово катаканой</h3></div>
+  <p class="instr">Тут дано, как слово звучит по-японски. Запиши его катаканой на листочке: слог за слогом, не забудь про черту ー, точки ゛ и маленькие знаки. Потом открой ответ и сравни по каждой букве.</p>
+  <div class="sample rl" id="rules2"></div>
+  <div id="wBody"></div></div>
+</section>
+</div>
+
+<script>
+{
+const ROWS=[
+['ア',[['ア','a','а','あ'],['イ','i','и','い'],['ウ','u','у','う'],['エ','e','э','え'],['オ','o','о','お']]],
+['カ',[['カ','ka','ка','か'],['キ','ki','ки','き'],['ク','ku','ку','く'],['ケ','ke','кэ','け'],['コ','ko','ко','こ']]],
+['サ',[['サ','sa','са','さ'],['シ','shi','си','し'],['ス','su','су','す'],['セ','se','сэ','せ'],['ソ','so','со','そ']]],
+['タ',[['タ','ta','та','た'],['チ','chi','ти','ち'],['ツ','tsu','цу','つ'],['テ','te','тэ','て'],['ト','to','то','と']]],
+['ナ',[['ナ','na','на','な'],['ニ','ni','ни','に'],['ヌ','nu','ну','ぬ'],['ネ','ne','нэ','ね'],['ノ','no','но','の']]],
+['ハ',[['ハ','ha','ха','は'],['ヒ','hi','хи','ひ'],['フ','fu','фу','ふ'],['ヘ','he','хэ','へ'],['ホ','ho','хо','ほ']]],
+['マ',[['マ','ma','ма','ま'],['ミ','mi','ми','み'],['ム','mu','му','む'],['メ','me','мэ','め'],['モ','mo','мо','も']]],
+['ヤ',[['ヤ','ya','я','や'],['ユ','yu','ю','ゆ'],['ヨ','yo','ё','よ']]],
+['ラ',[['ラ','ra','ра','ら'],['リ','ri','ри','り'],['ル','ru','ру','る'],['レ','re','рэ','れ'],['ロ','ro','ро','ろ']]],
+['ワ',[['ワ','wa','ва','わ'],['ヲ','wo','о','を'],['ン','n','н','ん']]]];
+const HINT={
+'ア':'Похожа на флажок на палке. Поднимаем флаг: «А-а!»','イ':'Человечек идёт, наклонившись вперёд: «И-иду!»','ウ':'Как хирагана う, только угловатая и с крышей.','エ':'Две полочки и столбик - «Э-тажерка».','オ':'Крестик с чёрточкой сбоку - как お без петли.',
+'カ':'Почти как хирагана か, только без чёрточки справа.','キ':'Как き без нижнего крючка - похожа на ключик.','ク':'Острый уголок - клюв кукушки: «Ку-ку!»','ケ':'Похожа на наклонённую букву «К» - «Кэ».','コ':'Уголок коробки, открыт слева: «Ко-робка».',
+'サ':'Как хирагана さ, только угловатая.','シ':'Две капли слева одна под другой, хвостик идёт снизу вверх - улыбка: «Си-яет».','ス':'Человечек бежит, расставив ножки: «Су-упер быстро!»','セ':'Как хирагана せ, только угловатая.','ソ':'Короткая чёрточка почти стоит, длинная падает сверху вниз: «Со-сулька».',
+'タ':'Как ク, но с чёрточкой внутри: «Та-кси с пассажиром».','チ':'Похожа на иероглиф 千 - «тысяча».','ツ':'Капли сверху в ряд, хвост идёт сверху вниз: «Цу-нами» падает.','テ':'Две полоски и ножка, как антенна: «Тэ-левизор».','ト':'Столбик с веточкой: «То-полёк».',
+'ナ':'Ровная полоска и длинная загнутая палка: «На крест».','ニ':'Две полоски - как に без левой палочки.','ヌ':'Крючок, перечёркнутый наискось - палочки и лапша: «Ну-длз».','ネ':'Домик с антенной: «Нэ-ко» - кошка на крыше.','ノ':'Одна черта сверху вниз: «Но!» - и всё.',
+'ハ':'Две палочки в разные стороны: «Ха-ха», разбежались!','ヒ':'Похожа на ложку: «Хи-хи, ложка».','フ':'Один крючок, без левой палочки: «Фу!» - отвернулся.','ヘ':'Точно как хирагана へ - горка.','ホ':'Крестик с ножками, как ёлочка: «Хо-хо-хо!»',
+'マ':'Треугольник уголком вниз, как флажок: «Ма-ма в косынке».','ミ':'Три чёрточки наискосок - «ми», как три ноты до-ре-ми.','ム':'Треугольник с точкой справа - корова с рогом: «Му-у».','メ':'Крестик - «мэ-тка».','モ':'Как хирагана も, только без хвостика.',
+'ヤ':'Почти как хирагана や.','ユ':'Нижняя черта длинная и торчит - «Ю-ла» на подставке.','ヨ':'Как буква «Е», только смотрит в другую сторону - «Ё»!',
+'ラ':'Чёрточка сверху и крючок - как ら без хвостика.','リ':'Точно как хирагана り.','ル':'Две ножки, вторая с подъёмом.','レ':'Одна черта с подъёмом, как галочка.','ロ':'Квадратный рот - иероглиф 口 «рот»: «Ро-т».',
+'ワ':'Коробочка с крышей, без точки сверху: «Ва-за».','ヲ':'Как ワ, только с чертой посередине. Встречается редко, читается «о».','ン':'Одна капля и хвост снизу вверх - как シ с одной каплей.'};
+/* kana, romaji, cyr, ru, topic, en(for writing task, '' = Russian is enough, null = skip) */
+const WORDS=[
+['パン','pan','пан','хлеб','еда',null],['ケーキ','kēki','кэ:ки','торт','еда','cake'],['ピザ','piza','пидза','пицца','еда','pizza'],['バナナ','banana','банана','банан','еда','banana'],
+['トマト','tomato','томато','помидор','еда','tomato'],['メロン','meron','мэрон','дыня','еда','melon'],['レモン','remon','рэмон','лимон','еда','lemon'],['アイス','aisu','айсу','мороженое','еда','ice'],
+['ジュース','jūsu','дзю:су','сок','еда','juice'],['ラーメン','rāmen','ра:мэн','рамен (лапша)','еда',null],['カレー','karē','карэ:','карри','еда',''],['ハンバーガー','hanbāgā','хамба:га:','гамбургер','еда','hamburger'],
+['チョコレート','chokorēto','тёкорэ:то','шоколад','еда','chocolate'],['ヨーグルト','yōguruto','ё:гуруто','йогурт','еда',''],['ミルク','miruku','мируку','молоко','еда','milk'],['コーヒー','kōhī','ко:хи:','кофе','еда','coffee'],
+['オレンジ','orenji','орэндзи','апельсин','еда','orange'],['サラダ','sarada','сарада','салат','еда','salad'],['スープ','sūpu','су:пу','суп','еда','soup'],['パスタ','pasuta','пасута','паста','еда',''],
+['ロシア','roshia','росиа','Россия','страна',''],['アメリカ','amerika','амэрика','Америка','страна',''],['カナダ','kanada','канада','Канада','страна',''],['イタリア','itaria','итариа','Италия','страна',''],
+['ドイツ','doitsu','доицу','Германия','страна',null],['フランス','furansu','фурансу','Франция','страна','France'],['スペイン','supein','супэйн','Испания','страна','Spain'],['エジプト','ejiputo','эдзипуто','Египет','страна',''],
+['ブラジル','burajiru','бурадзиру','Бразилия','страна',''],['インド','indo','индо','Индия','страна',''],['モスクワ','mosukuwa','мосукува','Москва','город',''],['ロンドン','rondon','рондон','Лондон','город',''],
+['パリ','pari','пари','Париж','город','Paris'],['ローマ','rōma','ро:ма','Рим','город','Roma'],
+['ライオン','raion','раион','лев','животное','lion'],['パンダ','panda','панда','панда','животное',''],['コアラ','koara','коара','коала','животное',''],['ゴリラ','gorira','горира','горилла','животное',''],
+['カンガルー','kangarū','кангару:','кенгуру','животное',''],['ペンギン','pengin','пэнгин','пингвин','животное','penguin'],
+['テレビ','terebi','тэрэби','телевизор','вещь','TV, television'],['カメラ','kamera','камэра','фотоаппарат','вещь','camera'],['ピアノ','piano','пиано','пианино','музыка','piano'],['ギター','gitā','гита:','гитара','музыка','guitar'],
+['ロボット','robotto','роботто','робот','вещь','robot'],['ノート','nōto','но:то','тетрадь','вещь','notebook (коротко: note)'],['ペン','pen','пэн','ручка','вещь','pen'],['タクシー','takushī','такуси:','такси','транспорт','taxi'],
+['バス','basu','басу','автобус','транспорт','bus'],['ホテル','hoteru','хотэру','гостиница','город','hotel'],['エレベーター','erebētā','эрэбэ:та:','лифт','вещь','elevator'],['ヘリコプター','herikoputā','хэрикопута:','вертолёт','транспорт','helicopter'],
+['メニュー','menyū','мэню:','меню','еда',''],['トイレ','toire','тоирэ','туалет','город','toilet'],['ネクタイ','nekutai','нэкутай','галстук','одежда','necktie'],['シャツ','shatsu','сяцу','рубашка','одежда','shirt'],
+['セーター','sētā','сэ:та:','свитер','одежда','sweater'],['ゲーム','gēmu','гэ:му','игра','игры','game'],['アニメ','anime','аниме','аниме','игры',''],
+['サッカー','sakkā','сакка:','футбол','спорт','soccer'],['テニス','tenisu','тэнису','теннис','спорт','tennis'],['スキー','sukī','суки:','лыжи','спорт','ski'],['ホッケー','hokkē','хоккэ:','хоккей','спорт','hockey'],['ダンス','dansu','дансу','танец','спорт','dance'],
+['アンナ','anna','анна','Анна','имя',''],['マリア','maria','мариа','Мария','имя',''],['ボリス','borisu','борису','Борис','имя',''],['イワン','iwan','иван','Иван','имя',''],
+['ニーナ','nīna','ни:на','Нина','имя',''],['ナターシャ','natāsha','ната:ся','Наташа','имя',''],['アリーナ','arīna','ари:на','Алина','имя',''],['ミハイル','mihairu','михаиру','Михаил','имя','']];
+const NOTE={'パン':'Это слово пришло в японский из португальского языка (pão) ещё в XVI веке.','ドイツ':'Японское название Германии похоже на голландское слово «Duits» - «немецкий».','アリーナ':'В японском нет звука «л» - вместо него «р».','ラーメン':'Это слово пришло из китайского.'};
+const ALL={};ROWS.forEach(([r,l])=>l.forEach(k=>ALL[k[0]]={k:k[0],r:k[1],c:k[2],h:k[3],row:r}));
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+const $=i=>document.getElementById(i);
+const store={get(k,d){try{const v=localStorage.getItem('kk_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kk_'+k,JSON.stringify(v))}catch(e){}}};
+const S={tab:'learn',rows:store.get('rows',['ア','カ']),scr:store.get('scr','c'),li:0,dir:'a',deck:[],ci:0,open:false};
+const snd=o=>S.scr==='r'?o.r:o.c;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const chosen=()=>ROWS.filter(([r])=>S.rows.includes(r)).flatMap(([,l])=>l.map(k=>ALL[k[0]]));
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.75;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const sayBtn=t=>`<button class="btn say" data-say="${t}">${SPK} Послушать</button>`;
+const none='<div class="empty">Выбери хотя бы один ряд в настройке выше.</div>';
+const SMALL={'ァ':'ア','ィ':'イ','ゥ':'ウ','ェ':'エ','ォ':'オ','ャ':'ヤ','ュ':'ユ','ョ':'ヨ','ッ':'ツ'};
+const base=w=>[...w.normalize('NFD').replace(/[\u3099\u309A]/g,'')].map(c=>SMALL[c]||c).filter(c=>c!=='ー');
+const okWord=w=>base(w[0]).every(c=>ALL[c]&&S.rows.includes(ALL[c].row));
+const words=()=>WORDS.filter(okWord);
+const RULES=`<p><b class="jp">ー</b> тянет звук: ケーキ = кэ-э-ки</p><p><b class="jp">゛</b> делает звонким: カ→ガ, サ→ザ, タ→ダ, ハ→バ</p><p><b class="jp">゜</b> только у ハ: パ ピ プ ペ ポ</p><p><b class="jp">ッ</b> маленькая ツ: пауза, звук двойной - サッカー</p><p><b class="jp">ャ ュ ョ</b> маленькие сливаются: シャ = ся, チョ = тё</p><p><b class="jp">ン</b> перед バ/パ звучит как «м»: ハンバーガー</p>`;
+const few='<div class="empty">Пока мало слов из твоих рядов. Включи ещё несколько рядов в настройке - и слова появятся.</div>';
+
+/* 1 learn */
+function renderLearn(){const L=chosen();if(!L.length){$('lStrip').innerHTML='';$('lBody').innerHTML=none;return}
+ if(S.li>=L.length)S.li=0;const k=L[S.li];
+ $('lStrip').innerHTML=L.map((o,i)=>`<button class="${i===S.li?'cur':''}" data-li="${i}" aria-label="${o.r}">${o.k}</button>`).join('');
+ $('lBody').innerHTML=`<div class="big">${k.k}</div><div class="snd">${snd(k)}</div>
+ <p style="text-align:center;color:var(--mut);margin:6px 0 0">в хирагане: <span class="jp" style="font-size:22px;color:var(--ink)">${k.h}</span></p>
+ <div class="hint">${HINT[k.k]}</div>
+ <div class="ctrls ctr"><button class="btn" data-lstep="-1" ${S.li?'':'disabled'}>← Назад</button>${sayBtn(k.k)}<button class="btn main" data-lstep="1" ${S.li<L.length-1?'':'disabled'}>Дальше →</button></div>`}
+
+/* 2 cards */
+function newDeck(){S.deck=shuffle(chosen().map(o=>o.k));S.ci=0;S.open=false}
+function renderCards(){$('dirA').setAttribute('aria-pressed',S.dir==='a');$('dirB').setAttribute('aria-pressed',S.dir==='b');
+ $('cLead').textContent=S.dir==='a'?'Посмотри на знак и скажи его звук вслух. Только потом нажми «Показать».':'Прочитай звук и напиши знак на листочке. Потом нажми «Показать» и сравни.';
+ if(!chosen().length){$('cBody').innerHTML=none;return}
+ if(!S.deck.length||S.deck.some(c=>!S.rows.includes(ALL[c].row)))newDeck();
+ if(S.ci>=S.deck.length){$('cBody').innerHTML=`<div style="text-align:center"><div class="big" style="font-size:80px;color:var(--pink)">終</div><p>Все карточки этих рядов пройдены. Перемешаем и ещё раз?</p><button class="btn main" data-redeck>Ещё раз</button></div>`;return}
+ const k=ALL[S.deck[S.ci]];
+ const front=S.dir==='a'?`<div class="big">${k.k}</div>`:`<div class="snd" style="font-size:64px;margin:28px 0">${snd(k)}</div>`;
+ const back=S.open?`<div class="ansbox"><div class="lab">ответ</div>${S.dir==='a'?`<div class="snd" style="text-align:left">${snd(k)}</div>`:`<div class="jp" style="font-size:80px;line-height:1.2">${k.k}</div>`}<div style="font-size:14px;color:var(--mut);margin-top:4px">${HINT[k.k]}</div></div>`:'';
+ $('cBody').innerHTML=`<div class="cnt">${S.ci+1} из ${S.deck.length}</div>${front}${back}<div class="ctrls ctr">${S.open?sayBtn(k.k)+'<button class="btn main" data-cnext>Дальше →</button>':'<button class="btn main" data-copen>Показать</button>'}</div>`}
+
+/* 3 speed */
+const SP={run:[],t0:0,t:0,state:'idle',timer:0};
+function renderSpeed(){const L=chosen();if(!L.length){$('sBody').innerHTML=none;return}
+ const key='best_'+S.rows.join(''),best=store.get(key,0);
+ const sec=x=>(x/1000).toFixed(1).replace('.',',')+' с';
+ const cells=SP.state==='idle'?'':`<div class="run">${SP.run.map(c=>`<div><b>${c}</b><i>${SP.state==='done'?snd(ALL[c]):''}</i></div>`).join('')}</div>`;
+ const msg=SP.state==='done'?(SP.rec?'<p class="best" style="color:var(--pink);font-weight:600">Новый рекорд!</p>':''):'';
+ $('sBody').innerHTML=`<div class="clock" id="clock">${sec(SP.state==='idle'?0:SP.t)}</div><p class="best">${best?'Твой рекорд для этих рядов: '+sec(best):'Рекорда для этих рядов пока нет'}</p>${msg}${cells}
+ <div class="ctrls ctr">${SP.state==='go'?'<button class="btn main" data-sstop>Стоп</button>':`<button class="btn main" data-sgo>${SP.state==='done'?'Ещё раз':'Старт'}</button>`}</div>`}
+function speedGo(){const L=chosen().map(o=>o.k);let r=[];while(r.length<15)r=r.concat(shuffle(L));SP.run=r.slice(0,15);SP.state='go';SP.t0=performance.now();SP.t=0;SP.rec=false;renderSpeed();
+ clearInterval(SP.timer);SP.timer=setInterval(()=>{SP.t=performance.now()-SP.t0;const c=$('clock');if(c)c.textContent=(SP.t/1000).toFixed(1).replace('.',',')+' с'},100)}
+function speedStop(){clearInterval(SP.timer);SP.t=performance.now()-SP.t0;SP.state='done';const key='best_'+S.rows.join(''),best=store.get(key,0);if(!best||SP.t<best){store.set(key,Math.round(SP.t));SP.rec=!!best}renderSpeed()}
+
+/* 4 word search */
+const N=8;let F=null;
+function cellsOf(w){return [...w.normalize('NFC')]}
+function newSearch(){const pool=shuffle(words().filter(w=>cellsOf(w[0]).length<=N));if(pool.length<3){F={bad:true};return}
+ const g=Array(N*N).fill(null),placed=[];
+ for(const w of pool){if(placed.length>=6)break;const cs=cellsOf(w[0]);let ok=false;
+  for(let t=0;t<80&&!ok;t++){const v=Math.random()<.5,len=cs.length,r=Math.floor(Math.random()*(v?N-len+1:N)),c=Math.floor(Math.random()*(v?N:N-len+1));
+   const idx=cs.map((_,i)=>v?(r+i)*N+c:r*N+c+i);
+   if(idx.every((p,i)=>g[p]===null||g[p]===cs[i])){idx.forEach((p,i)=>g[p]=cs[i]);placed.push({w,idx});ok=true}}}
+ const fill=chosen().map(o=>o.k);for(let i=0;i<g.length;i++)if(g[i]===null)g[i]=fill[Math.floor(Math.random()*fill.length)];
+ F={g,placed,found:new Set(),a:null,show:false}}
+function renderSearch(){if(!F||F.key!==S.rows.join('')){newSearch();F.key=S.rows.join('')}
+ if(F.bad){$('fBody').innerHTML=few;return}
+ const own=new Set();F.placed.forEach((p,i)=>{if(F.found.has(i))p.idx.forEach(x=>own.add(x))});
+ const shown=new Set();if(F.show)F.placed.forEach((p,i)=>{if(!F.found.has(i))p.idx.forEach(x=>shown.add(x))});
+ const all=F.found.size===F.placed.length;
+ $('fBody').innerHTML=`<div class="wsw"><div class="ws" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${F.g.map((c,i)=>`<button class="${own.has(i)?'f':shown.has(i)?'sh':F.a===i?'a':''}" data-ws="${i}">${c}</button>`).join('')}</div>
+ <div><ul class="wl">${F.placed.map((p,i)=>`<li class="${F.found.has(i)?'f':''}"><span><b>${S.scr==='r'?p.w[1]:p.w[2]}</b> <span style="color:var(--mut);font-size:13px">- ${p.w[3]}</span></span>${F.found.has(i)||F.show?`<span class="jp">${p.w[0]}</span>`:''}</li>`).join('')}</ul>
+ ${all?'<p style="color:var(--pink);font-weight:600">Все слова найдены!</p>':''}
+ <div class="ctrls">${all||F.show?'':'<button class="btn" data-fshow>Показать ответ</button>'}<button class="btn ${all||F.show?'main':''}" data-fnew>Новая сетка</button></div></div></div>`}
+function wsTap(i){if(F.a===null){F.a=i;renderSearch();return}
+ const a=F.a;F.a=null;const r1=Math.floor(a/N),c1=a%N,r2=Math.floor(i/N),c2=i%N;let line=null;
+ if(r1===r2&&c2>=c1){line=[];for(let c=c1;c<=c2;c++)line.push(r1*N+c)}else if(c1===c2&&r2>=r1){line=[];for(let r=r1;r<=r2;r++)line.push(r*N+c1)}
+ if(line){const k=F.placed.findIndex((p,j)=>!F.found.has(j)&&p.idx.length===line.length&&p.idx.every((x,m)=>x===line[m]));
+  if(k>-1){F.found.add(k);say(F.placed[k].w[0])}}
+ renderSearch()}
+
+/* 5 detective */
+const D={key:'',list:[],i:0,open:false};
+function renderDetect(){const key=S.rows.join('');if(D.key!==key){D.key=key;D.list=shuffle(words());D.i=0;D.open=false}
+ if(D.list.length<3){$('dBody').innerHTML=few;return}if(D.i>=D.list.length){D.list=shuffle(D.list);D.i=0}
+ const w=D.list[D.i];
+ $('dBody').innerHTML=`<div class="cnt">${D.i+1} из ${D.list.length}</div><span class="cat">${w[4]}</span><div class="word">${w[0]}</div>
+ ${D.open?`<div class="ansbox"><div class="lab">ответ</div><div style="font-size:20px"><b style="color:var(--pink)">${S.scr==='r'?w[1]:w[2]}</b> - ${w[3]}</div>${NOTE[w[0]]?`<div style="font-size:13px;color:var(--mut);margin-top:4px">${NOTE[w[0]]}</div>`:''}</div>`:''}
+ <div class="ctrls ctr">${D.open?sayBtn(w[0])+'<button class="btn main" data-dnext>Дальше →</button>':'<button class="btn main" data-dopen>Показать ответ</button>'}</div>`}
+
+/* cafe */
+const M={key:'',items:[],open:new Set()};
+const NAMES=['カフェ','ラーメン','パン','ケーキ','カレー','ピザ'];
+function newMenu(){const food=shuffle(words().filter(w=>w[4]==='еда'));M.items=food.slice(0,8).map(w=>({w,p:(Math.floor(Math.random()*12)+2)*50}));M.open=new Set();
+ const nm=NAMES.filter(n=>okWord([n]));M.title=nm.length?nm[Math.floor(Math.random()*nm.length)]:'';}
+function renderCafe(){const key=S.rows.join('');if(M.key!==key){M.key=key;newMenu()}
+ if(M.items.length<3){$('mBody').innerHTML=few;return}
+ $('mBody').innerHTML=`<div class="menu">${M.title?`<h4>${M.title}</h4>`:''}${M.items.map((it,i)=>`<button class="mi" data-mi="${i}" style="width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;padding-inline:0"><span class="jp">${it.w[0]}</span><span class="dots"></span><span class="pr">${it.p}円</span>${M.open.has(i)?`<span class="rv"><b style="color:var(--pink)">${S.scr==='r'?it.w[1]:it.w[2]}</b> - ${it.w[3]}</span>`:''}</button>`).join('')}</div>
+ <div class="ctrls ctr"><button class="btn" data-mall>Открыть всё</button><button class="btn main" data-mnew>Другое меню</button></div>`}
+
+/* shop */
+const B={key:'',items:[],open:false};
+function newShop(){B.items=shuffle(words().filter(w=>['еда','вещь','одежда'].includes(w[4]))).slice(0,6);B.open=false}
+function renderShop(){const key=S.rows.join('');if(B.key!==key){B.key=key;newShop()}
+ if(B.items.length<3){$('bBody').innerHTML=few;return}
+ $('bBody').innerHTML=`<div class="note"><ol>${B.items.map(w=>`<li><b>${S.scr==='r'?w[1]:w[2]}</b> <span>- ${w[3]}</span></li>`).join('')}</ol></div>
+ ${B.open?`<div class="ansbox" style="max-width:460px;margin:12px auto 0"><div class="lab">ответ</div><ol style="margin:4px 0 0;padding-left:24px">${B.items.map(w=>`<li class="jp" style="font-size:24px;line-height:1.6">${w[0]}</li>`).join('')}</ol></div>`:''}
+ <div class="ctrls ctr">${B.open?'':'<button class="btn" data-bopen>Показать ответ</button>'}<button class="btn ${B.open?'main':''}" data-bnew>Новый список</button></div>`}
+
+/* 6 write */
+const Wr={key:'',list:[],i:0,open:false};
+function renderWrite(){const key=S.rows.join('');if(Wr.key!==key){Wr.key=key;Wr.list=shuffle(words());Wr.i=0;Wr.open=false}
+ if(Wr.list.length<3){$('wBody').innerHTML=few;return}if(Wr.i>=Wr.list.length){Wr.list=shuffle(Wr.list);Wr.i=0}
+ const w=Wr.list[Wr.i];
+ $('wBody').innerHTML=`<div class="cnt">${Wr.i+1} из ${Wr.list.length}</div><span class="cat">${w[4]}</span>
+ <div style="text-align:center;font:600 clamp(40px,9vw,58px)/1.2 var(--disp);color:var(--pink);margin:8px 0">${S.scr==='r'?w[1]:w[2]}</div>
+ <p style="text-align:center;color:var(--mut);margin:0">${w[3]}</p>
+ ${Wr.open?`<div class="ansbox"><div class="lab">ответ</div><div class="jp" style="font-size:44px;line-height:1.4">${w[0]}</div>${NOTE[w[0]]?`<div style="font-size:13px;color:var(--mut);margin-top:4px">${NOTE[w[0]]}</div>`:''}</div>`:''}
+ <div class="ctrls ctr">${Wr.open?sayBtn(w[0])+'<button class="btn main" data-wnext>Дальше →</button>':'<button class="btn main" data-wopen>Показать ответ</button>'}</div>`}
+
+/* shell */
+const TABS=[['learn','Учим'],['cards','Карточки'],['speed','На скорость'],['search','Найди слова'],['detect','Читаем'],['cafe','В кафе'],['write','Пишем сами'],['shop','Покупки']];
+const R={learn:renderLearn,cards:renderCards,speed:renderSpeed,search:renderSearch,detect:renderDetect,cafe:renderCafe,shop:renderShop,write:renderWrite};
+function renderShell(){
+ $('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab" role="tab" aria-selected="${S.tab===k}" data-tab="${k}">${n}</button>`).join('');
+ $('rows').innerHTML=ROWS.map(([r])=>`<button class="rw" aria-pressed="${S.rows.includes(r)}" data-row="${r}" aria-label="ряд ${ALL[r].r}">${r}</button>`).join('');
+ $('scrR').setAttribute('aria-pressed',S.scr==='r');$('scrK').setAttribute('aria-pressed',S.scr==='c');
+ TABS.forEach(([k])=>$('s-'+k).classList.toggle('on',S.tab===k));R[S.tab]()}
+$('rules1').innerHTML=RULES;$('rules2').innerHTML=RULES;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.say){say(d.say);return}
+ if(d.tab){if(SP.state==='go'){clearInterval(SP.timer);SP.state='idle'}S.tab=d.tab;renderShell();return}
+ if(d.row){const r=d.row;S.rows=S.rows.includes(r)?S.rows.filter(x=>x!==r):[...S.rows,r];S.rows=ROWS.map(x=>x[0]).filter(x=>S.rows.includes(x));store.set('rows',S.rows);S.li=0;S.deck=[];clearInterval(SP.timer);SP.state='idle';renderShell();return}
+ if(b.id==='scrR'||b.id==='scrK'){S.scr=b.id==='scrR'?'r':'c';store.set('scr',S.scr);renderShell();return}
+ if(d.li){S.li=+d.li;renderLearn();say(chosen()[S.li].k);return}
+ if(d.lstep){S.li+=+d.lstep;renderLearn();return}
+ if(b.id==='dirA'||b.id==='dirB'){S.dir=b.id==='dirA'?'a':'b';newDeck();renderCards();return}
+ if('copen'in d){S.open=true;renderCards();if(S.dir==='a')say(S.deck[S.ci]);return}
+ if('cnext'in d){S.ci++;S.open=false;renderCards();return}
+ if('redeck'in d){newDeck();renderCards();return}
+ if('sgo'in d){speedGo();return}if('sstop'in d){speedStop();return}
+ if(d.ws){wsTap(+d.ws);return}
+ if('fshow'in d){F.show=true;renderSearch();return}
+ if('fnew'in d){newSearch();F.key=S.rows.join('');renderSearch();return}
+ if('dopen'in d){D.open=true;renderDetect();say(D.list[D.i][0]);return}
+ if('dnext'in d){D.i++;D.open=false;renderDetect();return}
+ if(d.mi){const i=+d.mi;M.open.has(i)?M.open.delete(i):(M.open.add(i),say(M.items[i].w[0]));renderCafe();return}
+ if('mall'in d){M.items.forEach((_,i)=>M.open.add(i));renderCafe();return}
+ if('mnew'in d){newMenu();renderCafe();return}
+ if('bopen'in d){B.open=true;renderShop();return}
+ if('bnew'in d){newShop();renderShop();return}
+ if('wopen'in d){Wr.open=true;renderWrite();say(Wr.list[Wr.i][0]);return}
+ if('wnext'in d){Wr.i++;Wr.open=false;renderWrite();return}
+});
+try{window.claude?.hot?.snapshot(()=>({tab:S.tab,li:S.li,dir:S.dir}))}catch(e){}
+const start=d=>{if(d&&d.tab&&R[d.tab]){S.tab=d.tab;S.li=d.li|0;S.dir=d.dir||'a'}renderShell()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
